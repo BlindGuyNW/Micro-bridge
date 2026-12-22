@@ -407,8 +407,11 @@ python -I test/mbcompare.py linux.jsonl server.jsonl
    `.pas`/`.PAS` files, `MBridge.dpr` and `Mb.ini` of `MBridge`, `bidsys`, `LICENSE`, `readme.txt` and
    `Robot/RobotInterface.txt`. Leave out `.dcu` files and `__history` folders.
 3. `docker build`. If code a patch changes has moved, `build/patch-engine.py` stops and names the unit.
-4. Run the comparison above against the new `MBridge.exe`, then tag a release: `git tag v1.2.0 && git push --tags`
+4. Run the comparison above against the new `MBridge.exe`, then tag a release: `git tag v15.0.0 && git push origin v15.0.0`
    publishes the image.
+
+The first number of a version is Micro Bridge's own: 14.x.y is Micro Bridge 14. The other two count the changes made
+here.
 
 ## What is in this repository
 

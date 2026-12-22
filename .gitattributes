@@ -5,3 +5,5 @@ vendor/** -text
 systems/bidsys/** -text
 systems/vsWbridge/** -text
 systems/ini/** -text
+*.pdf binary
+*.zip binary

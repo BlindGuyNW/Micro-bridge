@@ -21,6 +21,7 @@ zip, on every board compared (see [Verification](#verification)).
 - [Quick start](#quick-start)
 - [Playing on ABRA](#playing-on-abra)
 - [Systems and carding](#systems-and-carding)
+- [Guides from the author](#guides-from-the-author)
 - [Playing your robot against Micro Bridge](#playing-your-robot-against-micro-bridge)
 - [Settings](#settings)
 - [How it answers a request](#how-it-answers-a-request)
@@ -121,6 +122,37 @@ Micro Bridge's own side keeps the maker's carding unless `ourCarding` names anot
 
 **Partner.** At a robot table Micro Bridge assumes that its partner is Micro Bridge. When the player names show a
 partner with another name, it is told otherwise (`NetworkPlayerMode=1`, as the authors advise).
+
+## Guides from the author
+
+Two guides in English by Tomio Uchida, for the Windows program, which is free from
+[JCBL's Micro Bridge page](https://www.jcbl.or.jp/home/enjoy/microbridge/tabid/1837/Default.aspx).
+
+**[Setup and run Micro Bridge](docs/setup-and-run-micro-bridge.pdf)** (PDF): how to install it, play a first match, and
+change the bidding system, the signals and the playing level.
+
+**SAYC in Micro Bridge**: a book on Standard American Yellow Card as Micro Bridge plays it. Robot authors can read here
+what its SAYC calls mean (`MicroBridge-Sayc`).
+
+1. [Introduction](docs/sayc/sayc-01-introduction.pdf)
+2. [Scoring and Basic Strategy](docs/sayc/sayc-02-scoring-and-basic-strategy.pdf)
+3. [Basic Card Play Agreements](docs/sayc/sayc-03-basic-card-play-agreements.pdf)
+4. [Opening Bids](docs/sayc/sayc-04-opening-bids.pdf)
+5. [Structure of Limit Bids](docs/sayc/sayc-05-structure-of-limit-bids.pdf)
+6. [After a 1NT Opening](docs/sayc/sayc-06-after-a-1nt-opening.pdf)
+7. [After Strong Openings (2NT, 3NT, and 2C)](docs/sayc/sayc-07-after-strong-openings-2nt-3nt-and-2c.pdf)
+8. [Responses to a One-level Suit Opening](docs/sayc/sayc-08-responses-to-a-one-level-suit-opening.pdf)
+9. [Opener's and Responder's Rebids](docs/sayc/sayc-09-openers-and-responders-rebids.pdf)
+10. [Jacoby 2NT](docs/sayc/sayc-10-jacoby-2nt.pdf)
+11. [After Weak Twos and Preemptive Openings](docs/sayc/sayc-11-after-weak-twos-and-preemptive-openings.pdf)
+12. [Competitive Bidding and the Law of Total Tricks](docs/sayc/sayc-12-competitive-bidding-and-the-law-of-total-tricks.pdf)
+13. [Overcalls and Doubles](docs/sayc/sayc-13-overcalls-and-doubles.pdf)
+14. [Responder's bids after an Opponent's Intervention](docs/sayc/sayc-14-responders-bids-after-an-opponents-intervention.pdf)
+15. [Responses to an Overcall and a Takeout Double](docs/sayc/sayc-15-responses-to-an-overcall-and-a-takeout-double.pdf)
+16. [Other Situations](docs/sayc/sayc-16-other-situations.pdf)
+
+[The whole book with its practice hands](docs/sayc/sayc-in-micro-bridge.zip) (zip): copy the 14 `.rec` files into the
+`MyHands` folder of Micro Bridge, then choose *New Session > Play Hand Records* to bid and play them.
 
 ## Playing your robot against Micro Bridge
 
@@ -388,6 +420,7 @@ python -I test/mbcompare.py linux.jsonl server.jsonl
 | `port/` | `mbrobot.pas` (the robot on stdin/stdout) and the headless stand-ins |
 | `server/mbseat.py` | The Seat API server (Python standard library only) |
 | `test/` | The verification tools |
+| `docs/` | Tomio Uchida's guides to Micro Bridge, in English |
 | `Dockerfile`, `.github/workflows/` | The image; a `v*` tag publishes it to `ghcr.io/thorvaldaagaard/micro-bridge` |
 
 ## Limits
@@ -403,7 +436,8 @@ python -I test/mbcompare.py linux.jsonl server.jsonl
 Micro Bridge is by **Tomio and Yumiko Uchida**, and is © 2026 Japan Contract Bridge League, Inc., under the MIT
 licence ([vendor/MicroBridge_SourceCode/LICENSE](vendor/MicroBridge_SourceCode/LICENSE)). Its home is JCBL's
 [Micro Bridge page](https://www.jcbl.or.jp/home/enjoy/microbridge/tabid/1837/Default.aspx). The tournament
-tables and INIs in `systems/` (`MXX`/`XXM`, `MWB`/`WBM`, `ini/`) are the authors'.
+tables and INIs in `systems/` (`MXX`/`XXM`, `MWB`/`WBM`, `ini/`) are the authors'. The guides in `docs/` are by
+Tomio Uchida.
 
 The Linux port, the server, the other bidding systems and the carding files are by Thorvald Aagaard, made for
 [Brill Bridge Challenge](https://brill.aalborgdata.dk/), and are under the MIT licence in [LICENSE](LICENSE).

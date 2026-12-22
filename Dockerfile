@@ -5,13 +5,15 @@
 #     docker run -d -p 8080:8080 micro-bridge
 
 # ---- 1. Build mbrobot from the source in vendor/ -------------------------------------------------
-# Micro Bridge's engine is 32-bit x86 assembler, so it is compiled for i386 Linux.
-FROM --platform=linux/386 i386/debian:bookworm-slim AS build
+# Micro Bridge's engine is 32-bit x86 assembler, so it is compiled for i386 Linux. The stage itself is
+# amd64 with the i386 compiler added: in an i386 image, apt could not resolve names on GitHub's runners.
+FROM debian:bookworm-slim AS build
 # fp-compiler: Free Pascal 3.2.2 for i386-linux. libc6-dev: the C runtime the threads (cthreads)
 # link against. python3: the build scripts.
-RUN apt-get update \
- && apt-get install -y --no-install-recommends fp-compiler fp-units-base fp-units-rtl fp-units-fcl \
-        libc6-dev python3 \
+RUN dpkg --add-architecture i386 \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends fp-compiler:i386 fp-units-base:i386 fp-units-rtl:i386 \
+        fp-units-fcl:i386 libc6-dev:i386 python3 \
  && rm -rf /var/lib/apt/lists/*
 COPY vendor/ /src/
 COPY build/ /port/build/

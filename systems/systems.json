@@ -9,6 +9,8 @@
     "opponents: who they are, by the system name they play (theirSystem) or, if the table sends",
     "player names, by robot name. 'carding' names the file in carding/ for that robot's leads and signals.",
     "A pair whose tables are not installed falls back to 'unknownOpponent'.",
+    "21GF and SAYC are the Seat API's generic names, sent for an opponent whose own card is not listed.",
+    "cardingCards: more card names a table may send as theirCarding or ourCarding, and their file in carding/.",
     "Names are compared without regard to case."
   ],
   "default": "MicroBridge",
@@ -38,9 +40,19 @@
     { "systems": ["Pidgin"],               "robots": ["Pidgin"],                   "tables": ["MPI", "PIM"], "carding": "Pidgin" },
     { "systems": ["Rays-Sayc"],            "robots": ["RaysBridgeGame"],           "tables": ["MRA", "RAM"], "carding": "RaysBridgeGame" },
     { "systems": ["Robo-Sayc"],            "robots": ["RoboBridge"],               "tables": ["MRO", "ROM"], "carding": "RoboBridge" },
+    { "systems": ["21GF"],                 "robots": [],                           "tables": ["MBA", "BAM"], "carding": "BBA" },
+    { "systems": ["SAYC"],                 "robots": [],                           "tables": ["MSA", "SAM"] },
     { "systems": ["Meadowlark"],           "robots": ["Meadowlark"],               "tables": ["MML", "MLM"] },
     { "systems": ["MicroBridge"],          "robots": ["MicroBridge"],              "tables": ["MXX", "XXM"], "carding": "MicroBridge" }
   ],
+  "cardingCards": {
+    "Acol": "Acol", "Acol-NoWeakTwos": "Acol", "BBA-Sayc": "BBA", "BBA-ZBridge": "BBAZBridge",
+    "BEN-SAYC": "BEN-21GF", "BEN-UCBC": "BEN-21GF", "BlueChip-Sayc": "BlueChipBridge", "BridgeBaron": "BridgeBaron",
+    "CardBot-21GF-Team": "CardBot-Brill", "CardBot-Brill": "CardBot-Brill", "CardBot-GIB-Team": "CardBot-Brill", "CardBot-RL": "CardBot-RL",
+    "DownTwo-21GF": "DownTwo", "Jethro": "Jethro", "MortyAI": "MortyAI", "MortyAI-Acol": "MortyAI",
+    "MortyAI-PolishClub": "MortyAI", "MortyAI-Precision": "MortyAI", "MortyAI-SEF": "MortyAI", "MortyAI-Sayc": "MortyAI",
+    "MortyAINovel": "MortyAI", "Redoublet": "Redoublet", "Redoublet-Clubspeler": "Redoublet-Clubspeler", "Tenace": "Tenace"
+  },
   "unknownOpponent": { "tables": ["MXX", "XXM"],
                        "about": "The maker's tables for an unknown robot" },
   "tournamentSets": {

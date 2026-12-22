@@ -20,7 +20,7 @@ Environment (all optional):
   MB_HOME            the folder with bin/mbrobot and systems/. Default: the folder above this script's.
   MB_SYSTEMS_DIR     the systems folder (default $MB_HOME/systems)
   MB_PORT            8080
-  MB_PLAY_LEVEL      1-9, default 8 (PlayLevel)
+  MB_PLAY_LEVEL      1-9, default 9 (PlayLevel)
   MB_THREADS         ThreadNumberSetting: 0,1,2,4,6,8,12,16; default 4. -1 lets Micro Bridge pick by
                      CPU count, which makes the answers depend on the host.
   MB_INI_SET         more MB.INI values, "Key=Value;Key=Value", over everything else
@@ -49,7 +49,7 @@ EXE = os.path.join(MB_HOME, 'bin', 'mbrobot')
 SYSDIR = os.environ.get('MB_SYSTEMS_DIR') or os.path.join(MB_HOME, 'systems')
 EXTRA = [d for d in (os.environ.get('MB_BIDSYS_EXTRA') or '').split(':') if d]
 PORT = int(os.environ.get('MB_PORT', '8080'))
-LEVEL = int(os.environ.get('MB_PLAY_LEVEL', '8'))
+LEVEL = int(os.environ.get('MB_PLAY_LEVEL', '9'))
 THREADS = int(os.environ.get('MB_THREADS', '4'))
 TIMEOUT = float(os.environ.get('MB_TIMEOUT_S', '280'))
 WORKERS = threading.BoundedSemaphore(int(os.environ.get('MB_WORKERS', '2')))
@@ -125,6 +125,9 @@ def carding_by_card(name):
     for e in CONF['opponents']:
         if any(same(n, name) for n in e['systems']):
             return find_carding(name, e.get('carding'))
+    for k, v in CONF.get('cardingCards', {}).items():
+        if same(k, name):
+            return next((c for c in CARDINGS if same(c['_file'], v)), None)
     return find_carding(name)
 
 
@@ -325,6 +328,36 @@ def card_owner(contract, cards):
     return nxt(leader, len(cards) % 4)
 
 
+def missing_alert(calls, call, info):
+    """The alert for an artificial call Micro Bridge itself does not alert (Stayman, a strong 2C, the
+    unusual 2NT, a cue bid ...), or None. Judged by the lengths the call shows (BIDINFO): a suit bid that
+    promises no card in its suit, first bid by this side, is artificial. calls: the auction before it."""
+    least = {s: int(n) for s, n in re.findall(r'\b([CDHS])=(\d+)-', info or '')}
+    if len(least) != 4 or not re.fullmatch(r'[1-7][CDHSN]', call):
+        return None
+    bids = [(i, c) for i, c in enumerate(calls) if c not in ('P', 'X', 'XX')]
+    last = bids[-1] if bids else None
+    partners = bool(last) and last[0] == len(calls) - 2 and calls[-1] == 'P'      # partner bid, then a pass
+    if call == '2N' and len(bids) == 1 and last[0] == len(calls) - 1 and last[1][1] != 'N' \
+            and sum(n >= 5 for n in least.values()) >= 2:
+        return 'Unusual 2NT, two-suited.'
+    suit = call[1]
+    if suit == 'N' or least[suit] > 0:
+        return None
+    if call == '2C' and not bids:
+        return 'Strong, artificial.'
+    if partners and ((call, last[1]) == ('2C', '1N') or ((call, last[1]) == ('3C', '2N') and len(bids) == 1)):
+        return 'Stayman.'
+    if partners and last[1] == '4N' and call[0] == '5':
+        return 'Artificial answer to 4NT.'
+    side = len(calls) % 2
+    if any(c[1] == suit for i, c in bids if i % 2 == side):
+        return None                               # a suit this side has already bid
+    if any(c[1] == suit for i, c in bids):
+        return "Cue bid of the opponents' suit."
+    return f'Artificial, does not promise !{suit}.'
+
+
 def describe(alert_text, info):
     """Explanation: Micro Bridge's alert text, then the ranges its call shows (BIDINFO)."""
     parts = []
@@ -441,7 +474,9 @@ def bid(q):
     if call not in ('P', 'X', 'XX') and not re.fullmatch(r'[1-7][CDHSN]', call):
         raise RuntimeError(f'Micro Bridge answered {ans!r} to BID')
     alert_text = ans.split('ALERT:', 1)[1].strip() if 'ALERT:' in ans else None
-    return {'bid': api_call(call), 'alert': alert_text is not None, 'explanation': describe(alert_text, info),
+    alert = alert_text or missing_alert(calls, call, info)
+    return {'bid': api_call(call), 'alert': alert_text is not None or alert is not None,
+            'explanation': describe(alert, info),
             'model': 'MicroBridge', 'mbAlert': alert_text, 'mbInfo': info, 'mbPlan': p['note']}
 
 
@@ -485,10 +520,11 @@ def reads_names():
 
 
 def carding_names():
-    """Card names whose carding it can set: its own systems' and the opponents'."""
+    """Card names whose carding it can set: its own systems', the opponents' and cardingCards'."""
     names = [k for k, v in PLAYS.items() if v.get('carding')]
     for e in CONF['opponents']:
         names += [n for n in e['systems'] if carding_by_card(n)]
+    names += [n for n in CONF.get('cardingCards', {}) if carding_by_card(n)]
     return list(dict.fromkeys(names))
 
 

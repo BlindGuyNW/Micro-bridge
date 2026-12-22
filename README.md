@@ -21,6 +21,7 @@ zip, on every board compared (see [Verification](#verification)).
 - [Quick start](#quick-start)
 - [Playing on ABRA](#playing-on-abra)
 - [Systems and carding](#systems-and-carding)
+- [Playing your robot against Micro Bridge](#playing-your-robot-against-micro-bridge)
 - [Settings](#settings)
 - [How it answers a request](#how-it-answers-a-request)
 - [How the build works, step by step](#how-the-build-works-step-by-step)
@@ -64,7 +65,7 @@ To build the image yourself instead: `git clone` this repository, then `docker b
 |---|---|
 | Address in ABRA | `http://localhost:8080`, for both rooms |
 | Systems | It tells ABRA which ones it plays and reads |
-| Strength | `MB_PLAY_LEVEL`, 1 to 9; 8 by default. At 8 a call takes about 0.5 s, a card about 1 s, a board about a minute on an ordinary PC |
+| Strength | `MB_PLAY_LEVEL`, 1 to 9; 9 by default. At 8 a call takes about 0.5 s, a card about 1 s, a board about a minute on an ordinary PC; 9 takes about three times as long |
 | Needs | An x86-64 machine (it runs under emulation on ARM), and about 100 MB of memory per robot thinking |
 
 ## Systems and carding
@@ -78,7 +79,7 @@ used when.
 
 | Name | Tables | What it is |
 |---|---|---|
-| `MicroBridge` (default) | by opponent, below | Its own WCBC card, with a pair made for the robot it meets |
+| `MicroBridge` (default) | by opponent, below | Its own WCBC card (`MXX`), with a pair made for the robot it meets |
 | `Brill-21GF` | `BLL` / `BLL` | Brill's 2/1, as Micro Bridge's options can say it, on both sides |
 | `GIB-BBO` | `GBO` / `GBO` | GIB's 2/1 as on BBO, on both sides |
 | `MicroBridge-Sayc` | `SAY` / `SAY` | The SAYC sample system in JCBL's source |
@@ -99,25 +100,117 @@ by the opponents' names when the table sends them:
 | Pidgin | `Pidgin` | `MPI` / `PIM` |
 | Ray's Bridge Game | `Rays-Sayc` | `MRA` / `RAM` |
 | RoboBridge | `Robo-Sayc` | `MRO` / `ROM` |
+| Any other 2/1 robot | `21GF` | `MBA` / `BAM` (`21GF` is a copy of BBA's card) |
+| Any other SAYC robot | `SAYC` | `MSA` / `SAM` |
 | Anyone else | | `MXX` / `XXM`, the maker's tables for an unknown robot |
 
+Micro Bridge bids its own card, the authors' `MXX`, in every pair. The first table of a pair is `MXX` with that
+opponent's defence and overcalls, the second is `XXM` with that opponent's bidding. The exception is the
+authors' own pair for WBridge5: in `MWB` Micro Bridge also opens the major first with 4-4, needs a good 12 HCP
+for a balanced opening, and answers 1430 to Roman Key Card Blackwood.
+
 The options each pair was built from are in [systems/built/](systems/built/), one file per table, made with the
-questionnaire in [systems/built/questionnaire.txt](systems/built/questionnaire.txt).
+questionnaire in [systems/built/questionnaire.txt](systems/built/questionnaire.txt). `GBO` has no file of its
+own: its tables are the same as `BLL`'s, so `BLL.txt` describes both.
 
 **Carding.** Each side starts from the maker's tournament settings (`systems/ini/`). The opponents' leads and
 signals are then set from their carding file in [systems/carding/](systems/carding/): `theirCarding` if the table
-sends it, else the robot's own. As declarer, Micro Bridge believes only the signals those opponents give.
+sends it, else the robot's own. `cardings` in `GET /` lists the names it knows; more can be added under
+`cardingCards` in `systems.json`. As declarer, Micro Bridge believes only the signals those opponents give.
 Micro Bridge's own side keeps the maker's carding unless `ourCarding` names another.
 
 **Partner.** At a robot table Micro Bridge assumes that its partner is Micro Bridge. When the player names show a
 partner with another name, it is told otherwise (`NetworkPlayerMode=1`, as the authors advise).
 
-**Your own systems.** Make them in `Bsc.exe` on Windows. Then mount the folder and add a line for each system to
-a copy of `systems.json`:
+## Playing your robot against Micro Bridge
+
+For authors of other robots. Your robot needs to speak the
+[Seat Robot API](https://brill.aalborgdata.dk/seat-api.html), or play at a table that does. Start Micro Bridge as in
+the [Quick start](#quick-start), and add both robots to a table such as
+[ABRA](https://github.com/ThorvaldAagaard/bridge-robot-arena).
+
+Micro Bridge reads your robot's calls through a pair of tables, chosen by the name of your system in
+`theirSystem`. Start with the first of these that fits:
+
+| Your robot | What to do |
+|---|---|
+| Is in the table under [Systems and carding](#systems-and-carding) | Nothing: send its system name |
+| Plays 2/1 game forcing | Send `theirSystem=21GF` |
+| Plays Standard American | Send `theirSystem=SAYC` |
+| Plays 2/1 as GIB does on BBO | Send `theirSystem=GIB-BBO` |
+| Plays French standard | Send `theirSystem=SEF` |
+| Should be known by its own name | [Add a line](#add-an-opponent) to `systems.json` |
+| Plays something else (Acol, Precision, Polish ...) | Play now, as an unknown robot, or [make tables](#make-your-own-tables) for it |
+
+`mbPlan` in every answer tells which tables and carding were used, for example
+`"MicroBridge: MBA/BAM for 21GF, their carding BBA"`. For quick test matches, `-e MB_PLAY_LEVEL=4` answers much
+faster than the default level 9.
+
+### Add an opponent
+
+No new image is needed: edit a copy of `systems.json` and mount it.
+
+1. Get the file:
+
+   ```sh
+   docker run --rm --entrypoint cat ghcr.io/thorvaldaagaard/micro-bridge \
+       /opt/microbridge/systems/systems.json > systems.json
+   ```
+
+2. Add a line under `opponents`, with the tables of the robot most like yours:
+
+   ```json
+   { "systems": ["MyRobot-21GF"], "robots": ["MyRobot"], "tables": ["MBA", "BAM"], "carding": "BBA" },
+   ```
+
+   `systems` holds the names sent as `theirSystem`. `robots` holds player names, used when no known system is sent.
+   `carding`, which may be left out, is a file in [systems/carding/](systems/carding/) without `.json`: your
+   leads and signals.
+
+3. Start the server with it:
+
+   ```sh
+   docker run -d -p 8080:8080 \
+       -v "$PWD/systems.json:/opt/microbridge/systems/systems.json:ro" \
+       ghcr.io/thorvaldaagaard/micro-bridge
+   ```
+
+4. Check that `curl http://localhost:8080/` lists your name in `readsSystems`.
+
+If your leads or signals fit none of the files, copy the nearest one, change it, and mount it too:
+`-v "$PWD/MyRobot.json:/opt/microbridge/systems/carding/MyRobot.json:ro"`. Set `system` in it to your system's name.
+
+### Make your own tables
+
+Tables are made in `Bsc.exe`, Micro Bridge's Bidding System Manager, on Windows. A pair for an opponent is:
+
+- **the first table**: a copy of `MXX`, with only the two tabs *Opponents' Defensive Bids* and *Opponents'
+  Overcalls* changed to what your robot does;
+- **the second table**: a copy of `XXM`, with all the other tabs changed to how your robot bids.
+
+`MXX` and `XXM` are in [systems/bidsys/](systems/bidsys/): put their files in Micro Bridge's own `bidsys` folder
+to open them there. Give each new table a three-letter name of its own, which becomes the extension of its files.
+Put all files of both tables in one folder, name the pair in `tables` in `systems.json`, and mount both:
 
 ```sh
-docker run -d -p 8080:8080 -v /path/to/bidsys:/extra:ro -e MB_BIDSYS_EXTRA=/extra micro-bridge
+docker run -d -p 8080:8080 \
+    -v "$PWD/systems.json:/opt/microbridge/systems/systems.json:ro" \
+    -v "$PWD/bidsys:/extra:ro" -e MB_BIDSYS_EXTRA=/extra \
+    ghcr.io/thorvaldaagaard/micro-bridge
 ```
+
+If the tables are not found, the opponent is read as an unknown robot, and `docker logs` says so at the start.
+
+**A system for Micro Bridge itself to play** goes under `plays` instead, and is chosen with `ourSystem`:
+
+```json
+"My-System": { "tables": ["ABC", "ABC"], "about": "What it is" },
+```
+
+The server does not start if the tables of a system under `plays` are missing.
+
+Made a line, a carding file or a pair for your robot? A pull request or an issue with it is welcome, so that it
+is built in for everyone.
 
 ## Settings
 
@@ -125,7 +218,7 @@ All are environment variables, and all are optional.
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `MB_PLAY_LEVEL` | `8` | Play level, 1–9. 9 plays a little better and takes about three times as long |
+| `MB_PLAY_LEVEL` | `9` | Play level, 1–9. 9 is the authors' tournament setting; 8 plays a little weaker and is about three times as fast |
 | `MB_THREADS` | `4` | Threads for its simulations: 0, 1, 2, 4, 6, 8, 12 or 16. `-1` lets Micro Bridge choose by CPU count, which makes the answers depend on the machine |
 | `MB_DEFAULT_SYSTEM` | `MicroBridge` | What it plays when a request names no `ourSystem` |
 | `MB_WORKERS` | `2` | Robots thinking at once; further requests wait their turn |
@@ -147,7 +240,10 @@ answer, and seats never share what they know. Starting the robot and replaying a
 - **`/bid`** answers `bid` (`--`, `Db`, `Rd`, `1C` … `7N`), `alert` and `explanation`. The explanation is
   Micro Bridge's alert text, plus the ranges the call shows (for example `"Jacoby transfer. 5+ !S"` or
   `"20-21 HCP, 2-5 !S, 2-5 !H, 2-6 !D, 2-6 !C"`).
-  `mbAlert`, `mbInfo` and `mbPlan` (the tables and carding used) carry the raw texts.
+  Micro Bridge itself leaves some artificial calls unalerted: Stayman, a strong 2♣ opening, the unusual 2NT and
+  some cue bids and answers to 4NT. The server alerts those too, judging by the lengths the call shows.
+  `mbAlert`, `mbInfo` and `mbPlan` (the tables and carding used) carry the raw texts; `mbAlert` is empty when the
+  alert is the server's.
 - **`/lead`** and **`/play`** answer `card`. Dummy's cards are asked of declarer.
 - **The board-over `/play`** (52 cards, or a passed-out auction) answers `{"boardOver": true}`.
 - **A bad request** answers 400 with `{"error": ...}`; a failing robot answers 500 with its message. It never
@@ -164,7 +260,8 @@ the engine and the units the robot mode uses, and replaces the windows and the p
 steps below.
 
 1. **Compiler.** Free Pascal 3.2.2 compiles Delphi's dialect (`-Mdelphi`) and its Intel-syntax assembler
-   (`-Rintel`) for 32-bit Linux. Debian's i386 image has it as a package.
+   (`-Rintel`) for 32-bit Linux. Debian has it as an i386 package, which the Dockerfile installs in an
+   ordinary amd64 image.
 2. **Encoding.** The comments are Japanese, in Shift-JIS. There the second byte of a character can be `}`, which
    ends a Pascal comment early under Free Pascal. `build/prep.sh` converts every file to UTF-8.
 3. **File names.** Windows ignores case, Linux does not. The source has `Mbmese.pas` where the code says
@@ -256,6 +353,20 @@ python -I test/mbcompare.py win.jsonl linux.jsonl
 
 `mbtable.py` starts from the maker's tournament INI in `systems/ini` and the tables in `systems/bidsys`;
 `--ini` and `--bidsys` choose others.
+
+To compare the server with `mbtable.py`, both must play the same systems and settings. `mbtable.py` plays `SAY`
+and gives all four seats `Micro_N.INI`. The server plays its own card unless told otherwise, and gives East-West
+`Micro_E.INI`, whose carding differs, so a few cards differ too. Use a copy of `systems/` with `Micro_N.INI` in
+both places:
+
+```sh
+cp -r systems /tmp/systems-n
+cp /tmp/systems-n/ini/vsOtherRobot/Micro_N.INI /tmp/systems-n/ini/vsOtherRobot/Micro_E.INI
+docker run -d -p 8080:8080 -v /tmp/systems-n:/systems:ro -e MB_SYSTEMS_DIR=/systems \
+    -e MB_DEFAULT_SYSTEM=MicroBridge-Sayc micro-bridge
+python -I test/seatplay.py http://localhost:8080 3 --seed 7 --repeat --out server.jsonl
+python -I test/mbcompare.py linux.jsonl server.jsonl
+```
 
 ## A new Micro Bridge release
 

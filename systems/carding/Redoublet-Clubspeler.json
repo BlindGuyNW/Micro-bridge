@@ -1,0 +1,63 @@
+{
+  "system": "Redoublet-Clubspeler",
+  "robots": [
+    "Redoublet"
+  ],
+  "leads": {
+    "laterLengthFrom": null,
+    "notrump": {
+      "fromAK": null,
+      "fromDoubleton": "top",
+      "fromFiveSmall": "top",
+      "fromFourSmall": "top",
+      "fromHxx": "lowest",
+      "fromThreeSmall": "top",
+      "length": "lowest",
+      "secondFromNothing": false,
+      "touchingHonours": "top"
+    },
+    "suit": {
+      "fromAK": "ace",
+      "fromDoubleton": "top",
+      "fromFiveSmall": "top",
+      "fromFourSmall": "top",
+      "fromHxx": "lowest",
+      "fromThreeSmall": "top",
+      "length": "lowest",
+      "secondFromNothing": false,
+      "touchingHonours": "top"
+    }
+  },
+  "signals": {
+    "attitude": "highEncourages",
+    "count": null,
+    "discards": {
+      "notrump": "none",
+      "suit": "none"
+    },
+    "fosterEcho": {
+      "notrump": false,
+      "suit": false
+    },
+    "oddEvenDiscards": {
+      "notrump": false,
+      "suit": false
+    },
+    "onDeclarersLead": {
+      "notrump": "none",
+      "suit": "none"
+    },
+    "onPartnersLead": {
+      "notrump": "attitude",
+      "suit": "attitude"
+    },
+    "other": "Attitude on partner's lead, high encourages (NBB 'hoog is aan'). Solidity signal: under partner's honour lead, the top of our own honour sequence shows it. Suit preference by the rank of the card led for partner to ruff. No count signal, no discard signal.",
+    "smithEcho": {
+      "notrump": false,
+      "suit": false
+    },
+    "suitPreferenceWhenGivingRuff": true,
+    "trumpSignal": "none",
+    "trumpSuitPreference": false
+  }
+}

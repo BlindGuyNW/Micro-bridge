@@ -1,0 +1,14 @@
+	 1C,1D,1H	 4-card or longer suit.
+			 Exception: Open 1C with 4333 and 4-card spade suit.
+	
+	 1S		 5-card or longer suit in any position.
+	
+			 With two 5-card suits, open the higher ranking suit.
+			 With two 4-card suits, open the lower ranking suit.
+	
+			 Minimum stength: Balanced hands:   Good 11 HCP
+					  Unbalanced hands: 9 HCP
+	
+			 Third-hand opening may be light.
+			 Fourth-hand opening may be light if the hand contains
+			 a good spade suit.

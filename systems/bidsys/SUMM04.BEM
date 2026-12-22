@@ -1,0 +1,46 @@
+	 [Opening bids]
+	
+	 1NT	15-17	Balanced hand.
+	
+	 [Responses]				     [Opener's rebids]
+	
+	 2NT-7NT    Natural.
+	 2C	    (f) Forcing Stayman.	     2D    No 4-card major.
+							-> 2H  Forcing.
+							-> 2S  Forcing.
+						     2H    4-card heart suit.
+							-> 2S  Forcing.
+						     2S	   4-card spade suit.
+							   No 4-card heart suit.
+	
+	 2D	    Jacoby transfer.		     2H    Automatically.
+		    5-card or longer heart.	     3H    Good support and maximum.
+		    2S rebid: 8-9  Both majors(5-5).
+	
+	 2H	    Jacoby transfer.		     2S    Automatically.
+		    5-card or longer spade.	     3S    Good support and maximum.
+		    3H rebid: 10+  Both majors(5-5).
+	
+	 2S	    Transfer to club.		     2N    Good support.
+		    6+card clucb, weak hand or	     3C    Automatically.
+		    5+card clucb, strong hand		-> New suit: (gf) Singleton.
+							-> 3NT: No singleton.
+								Slam interest.
+	 3C	    Transfer to diamond.	     3D    Automatically.
+		    6+card diamond, weak hand or	-> New suit: (gf) Singleton.
+		    5+card diamond, strong hand		-> 3NT: No singleton.
+								Slam interest.
+	
+	 3D	    Good 6-card or longer suit.
+	 	    Game invitation.
+	
+	 3H,3S	    (gf) Good 6-card or longer suit.
+	 		 Slam try.
+	 4C	    Gerber convention.
+	
+	 4D	    Texas transfer.		     4H    Automatically.
+		    6-card or longer heart.
+		    Weak hand.
+	 4H	    Texas transfer.		     4S    Automatically.
+		    6-card or longer spade.
+		    Weak hand.

@@ -1,0 +1,62 @@
+{
+  "system": "Redoublet",
+  "robots": [
+    "Redoublet"
+  ],
+  "leads": {
+    "suit": {
+      "fromAK": "ace",
+      "touchingHonours": "top",
+      "length": "fourthBest",
+      "secondFromNothing": false,
+      "fromDoubleton": null,
+      "fromThreeSmall": null,
+      "fromFourSmall": null,
+      "fromFiveSmall": null,
+      "fromHxx": null
+    },
+    "notrump": {
+      "fromAK": "ace",
+      "touchingHonours": "top",
+      "length": "fourthBest",
+      "secondFromNothing": false,
+      "fromDoubleton": null,
+      "fromThreeSmall": null,
+      "fromFourSmall": null,
+      "fromFiveSmall": null,
+      "fromHxx": null
+    }
+  },
+  "signals": {
+    "onPartnersLead": {
+      "suit": "attitude",
+      "notrump": "attitude"
+    },
+    "onDeclarersLead": {
+      "suit": "count",
+      "notrump": "count"
+    },
+    "discards": {
+      "suit": "none",
+      "notrump": "none"
+    },
+    "attitude": "highEncourages",
+    "count": "highLowEven",
+    "trumpSignal": "none",
+    "suitPreferenceWhenGivingRuff": false,
+    "smithEcho": {
+      "suit": false,
+      "notrump": false
+    },
+    "fosterEcho": {
+      "suit": false,
+      "notrump": false
+    },
+    "oddEvenDiscards": {
+      "suit": false,
+      "notrump": false
+    },
+    "trumpSuitPreference": false,
+    "other": "Standard attitude on partner's lead (high encourages) and standard count when declarer leads a suit, first time the suit is played; no discard signals, no Lavinthal."
+  }
+}

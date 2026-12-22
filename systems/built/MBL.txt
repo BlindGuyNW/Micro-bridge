@@ -1,0 +1,145 @@
+﻿General / Opening with 4432  4333 :: ( ) Lower Suit First (disabled)
+General / Opening with 4432  4333 :: ( ) Major Suit First (disabled)
+General / Opening with 4432  4333 :: (o) Prepared Opening (disabled)
+General / General Approach :: ( ) Two Over One Game Force (1X-3y Invitational)
+General / General Approach :: ( ) European Five Card Spades
+General / General Approach :: ( ) Two Over One Game Force (1x-3y Strong)
+General / General Approach :: ( ) French Five Card Majors
+General / General Approach :: (o) American Five Card Majors
+General / General Approach :: ( ) European Four Card Majors (Acol)
+General / General Approach :: ( ) American Four Card Majors (Goren)
+Opponents' Defensive Bids / Direct Cue Bids :: ( ) Ghestem
+Opponents' Defensive Bids / Direct Cue Bids :: (o) Michaels
+Opponents' Defensive Bids / Direct Cue Bids :: ( ) Strong Unbalanced Hands
+Opponents' Defensive Bids / Other Defensive Bids :: [ ] Miscellaneous Conventions for Micro Bridge Pair
+Opponents' Defensive Bids / Other Defensive Bids :: [ ] Snapdragon Double
+Opponents' Defensive Bids / Other Defensive Bids :: [ ] Leaping Michaels over Weak 2H and 2S Opening
+Opponents' Defensive Bids / Other Defensive Bids :: [x] Sandwich Notrump (Weak Takeout 1NT)
+Opponents' Defensive Bids / Other Defensive Bids :: [x] Lebensohl After a Takeout Double of a Weak Two-Bid
+Opponents' Defensive Bids / Other Defensive Bids :: [x] Responsive Doubles Through 3S
+Offensive Bids / Other Offensive Bids :: [x] Miscellaneous Conventions for Micro Bridge Pair
+Offensive Bids / Other Offensive Bids :: [x] Weak Jump Shifts in Competition
+Offensive Bids / Other Offensive Bids :: [x] Support Doubles / Redoubles (Through 2H)
+Offensive Bids / Other Offensive Bids :: [x] Maximal Overcall Doubles (The Game Try Doubles)
+Offensive Bids / Other Offensive Bids :: [x] Preemptive Jump Raises
+Offensive Bids / Other Offensive Bids :: [x] Truscott 2NT (Jordan), New Suit Forcing (one-level)
+Offensive Bids / Other Offensive Bids :: [x] Negative Doubles (Through 3S)
+Three or Higher :: [ ] 4C, 4D : NAMYATS
+Three or Higher / Three or Higher Level Preempts :: (o) Always Light
+Three or Higher / Three or Higher Level Preempts :: ( ) Light when Not VUL
+Three or Higher / Three or Higher Level Preempts :: ( ) Sound (Rule of Two and Three)
+Three or Higher / 3NT Opening Bids :: (o) Acol 3NT : 16-21 HCP, Solid minor suit. At least two outside stoppers.
+Three or Higher / 3NT Opening Bids :: ( ) Gambling 3NT : Solid minor suit. No outside stoppers.
+Three or Higher / 3NT Opening Bids :: ( ) 25-27HCP Balanced Hand.
+2NT / Responses to 2NT :: [x] Texas Transfers
+2NT / Responses to 2NT :: (o) 3C : Puppet Stayman 3D, 3H : Jacoby Transfers 3S : Minor Suit Stayman
+2NT / Responses to 2NT :: ( ) 3C : Baron 3D : Flint 3H, 3S : Natural and Game Forcing
+2NT / Responses to 2NT :: ( ) 3C : Stayman 3D, 3H : Jacoby Transfers 3S : Minor Suit Stayman
+2NT / Responses to 2NT :: ( ) 3C : Stayman 3D, 3H, 3S : Natural and Game Forcing
+2NT / 2NT Opening Bids :: ( ) 22-24 HCP (including good 21HCP)
+2NT / 2NT Opening Bids :: (o) 21-22 HCP (including good 20HCP)
+2NT / 2NT Opening Bids :: ( ) 20-21 HCP
+1NT / Responses to overcall 1NT (1x-1NT-p) :: (o) 2D, 2H : Jacoby Transfers, 2S : Forces to 3C
+1NT / Responses to overcall 1NT (1x-1NT-p) :: ( ) 2D, 2H, 2S : Sign Off
+1NT / Other Conventions :: [x] Lebensohl
+1NT / Other Conventions :: [x] Texas Transfers
+1NT / 3H, 3S Responses :: (o) Preemptive (6+cards)
+1NT / 3H, 3S Responses :: ( ) Game Invitation (6+cards)
+1NT / 3H, 3S Responses :: ( ) Game Forcing (5+cards)
+1NT / 3H, 3S Responses :: ( ) Slam Try (6+cards)
+1NT / 3C, 3D Responses :: ( ) Preemptive
+1NT / 3C, 3D Responses :: (o) Game Invitation
+1NT / 3C, 3D Responses :: ( ) Slam Try
+1NT / 2-Level Responses :: ( ) 2D, 2H : Jacoby Transfers, 2S, 2NT : Minor Suit Transfer
+1NT / 2-Level Responses :: ( ) 2D, 2H : Jacoby Transfers, 2S, 3C : Minor Suit Transfer
+1NT / 2-Level Responses :: (o) 2D, 2H : Jacoby Transfers, 2S : Minor Suit Stayman
+1NT / 2-Level Responses :: ( ) 2D, 2H : Jacoby Transfers, 2S : Forces to 3C
+1NT / 2-Level Responses :: ( ) 2D, 2H, 2S : Sign Off
+1NT / 2C Responses :: ( ) 4-Response Stayman
+1NT / 2C Responses :: (o) Non-Forcing Stayman
+1NT / 2C Responses :: ( ) Forcing Stayman
+1NT / 1NT Opening Bids / Including :: ( ) any 5-card major
+1NT / 1NT Opening Bids / Including :: (o) weak 5-card major
+1NT / 1NT Opening Bids / Including :: ( ) no 5-card major
+1NT / 1NT Opening Bids :: [x] 1NT - Dbl - Redbl = Escape
+1NT / 1NT Opening Bids :: (o) 12-14 HCP
+1NT / 1NT Opening Bids :: ( ) 13-15 HCP
+1NT / 1NT Opening Bids :: ( ) 15-17 HCP
+1NT / 1NT Opening Bids :: ( ) 15-18 HCP
+1NT / 1NT Opening Bids :: ( ) 16-18 HCP
+Opponents' Overcalls /  :: [ ] (1x)-p-(1NT)-p-(p)-Dbl : Penalty
+Opponents' Overcalls / Takeout Doubles :: ( ) 11 HCP (or ideal 10HCP)
+Opponents' Overcalls / Takeout Doubles :: (o) 12 HCP (or ideal 11 HCP)
+Opponents' Overcalls / Overcall against Opponent's 1NT Opening :: (o) Cappelletti
+Opponents' Overcalls / Overcall against Opponent's 1NT Opening :: ( ) Astro
+Opponents' Overcalls / Overcall against Opponent's 1NT Opening :: ( ) Landy
+Opponents' Overcalls / Overcall against Opponent's 1NT Opening :: ( ) Natural
+Opponents' Overcalls / Two-Level Overcalls / Responses to WJO :: ( ) 2NT : Feature Asking
+Opponents' Overcalls / Two-Level Overcalls / Responses to WJO :: ( ) 2NT : Ogust
+Opponents' Overcalls / Two-Level Overcalls / Responses to WJO :: (o) 2NT : Natural
+Opponents' Overcalls / Two-Level Overcalls / Jump Overcalls :: ( ) Intermediate (13-16 HCP)
+Opponents' Overcalls / Two-Level Overcalls / Jump Overcalls :: (o) Weak (6-10 HCP)
+Opponents' Overcalls / Two-Level Overcalls / Non-Jump Overcalls :: ( ) Good 10 HCP to 16 HCP
+Opponents' Overcalls / Two-Level Overcalls / Non-Jump Overcalls :: ( ) Good 11 HCP to 16 HCP
+Opponents' Overcalls / Two-Level Overcalls / Non-Jump Overcalls :: (o) Good 12 HCP to 16 HCP
+Opponents' Overcalls / One-Level Overcalls :: [ ] Good Four Card Suits
+Opponents' Overcalls / One-Level Overcalls :: ( ) Good 9 HCP to bad 15-16 HCP
+Opponents' Overcalls / One-Level Overcalls :: ( ) Good 10 HCP to bad 15-16 HCP
+Opponents' Overcalls / One-Level Overcalls :: ( ) Good 6 HCP to bad 15-16 HCP
+Opponents' Overcalls / One-Level Overcalls :: ( ) Good 7 HCP to bad 15-16 HCP
+Opponents' Overcalls / One-Level Overcalls :: (o) Good 8 HCP to bad 15-16 HCP
+Slam / Roman Key Card Blackwood :: ( ) 1430 type
+Slam / Roman Key Card Blackwood :: (o) 0314 type
+Slam / 4NT Convention :: (o) Roman Key Card Blackwood
+Slam / 4NT Convention :: ( ) Roman Key Card Blackwood If there is an agreed trump suit.
+Slam / 4NT Convention :: ( ) Simple Blackwood
+Two in a Suit / Weak Two Bids / New Suit Responses :: (o) Forcing
+Two in a Suit / Weak Two Bids / New Suit Responses :: ( ) Non-Forcing
+Two in a Suit / Weak Two Bids / 2NT Responses :: ( ) 2NT : Feature Asking
+Two in a Suit / Weak Two Bids / 2NT Responses :: (o) 2NT : Ogust
+Two in a Suit / Weak Two Bids / Point Range :: ( ) 6-11 HCP
+Two in a Suit / Weak Two Bids / Point Range :: (o) 6-10 HCP
+Two in a Suit / Weak Two Bids / Point Range :: ( ) 7-11 HCP
+Two in a Suit / Weak Two Bids / Point Range :: ( ) 7-10 HCP
+Two in a Suit / Opening Suit Bids of Two / Responses to 2C :: ( ) 2D : Waiting (disabled)
+Two in a Suit / Opening Suit Bids of Two / Responses to 2C :: (o) 2D : Negative (disabled)
+Two in a Suit / Opening Suit Bids of Two / Responses to 2C :: [ ] Cheaper Minor (disabled)
+Two in a Suit / Opening Suit Bids of Two :: ( ) 2C : Strong (F1), 2D : Strong (FG), 2H, 2S : Weak (French Style)
+Two in a Suit / Opening Suit Bids of Two :: ( ) 2C : Strong Artificial, 2D : Mini-Multi, 2H, 2S : Acol Twos
+Two in a Suit / Opening Suit Bids of Two :: ( ) 2C : Strong Artificial, 2D, 2H, 2S : Acol Twos
+Two in a Suit / Opening Suit Bids of Two :: (o) 2C : Strong (F1), 2D : Strong (FG), 2H, 2S : Weak (Benjamin Style)
+Two in a Suit / Opening Suit Bids of Two :: ( ) 2C : Strong Artificial, 2D : Flannery, 2H, 2S : Weak
+Two in a Suit / Opening Suit Bids of Two :: ( ) 2C : Strong Artificial, 2D : Roman, 2H, 2S : Weak
+Two in a Suit / Opening Suit Bids of Two :: ( ) 2C : Strong Artificial, 2D, 2H, 2S : Weak
+Two in a Suit / Opening Suit Bids of Two :: ( ) 2C, 2D, 2H, 2S : Strong (Game forcing)
+Raises / Major Jump Raise (1M-3M) :: ( ) Guarantees 4+ support
+Raises / Major Jump Raise (1M-3M) :: (o) Guarantees 3+ support
+Raises / Minor Raises :: ( ) Limit Jump Raises
+Raises / Minor Raises :: (o) Inverted Minor Raises
+Raises / Minor Raises :: ( ) Forcing Jump Raises (disabled)
+Raises / Major Raises :: ( ) Limit Raises 2NT Jacoby (16+) 3NT 11-15 Balanced Raise ----- (disabled)
+Raises / Major Raises :: ( ) Limit Raises 2NT Stenberg (11+) ----------------------------------
+Raises / Major Raises :: ( ) Limit Raises --------------------------------------------------------- (disabled)
+Raises / Major Raises :: ( ) Limit Raises 2NT 12-15 No support 3NT 11-15 Balanced Raise -----
+Raises / Major Raises :: ( ) Limit Raises Trump Swiss (4C=Good trump, 4D=Poor trump) ------ (disabled)
+Raises / Major Raises :: ( ) Limit Raises Value Swiss (4C=14-15, 4D=12-13) ------------------ (disabled)
+Raises / Major Raises :: (o) Limit Raises 2NT Jacoby (11+) -----------------------------------
+Raises / Major Raises :: ( ) Limit Raises ---------------------------------------------------------
+Raises / Major Raises :: ( ) Limit Raises --------------------------------------------------------- (disabled)
+Raises / Major Raises :: ( ) Forcing Raises ------------------------------------------------------
+One in a Suit / Responses to 1C opening :: (o) Bypass 4-card diamond
+One in a Suit / Responses to 1C opening :: ( ) Up the line
+One in a Suit / Notrump Structure / After Opener's 1NT Rebids :: ( ) 2C Checkback Stayman
+One in a Suit / Notrump Structure / After Opener's 1NT Rebids :: (o) New Minor Forcing
+One in a Suit / Notrump Structure / After Opener's 1NT Rebids :: ( ) 2C/2D Natural Sign Off
+One in a Suit / Notrump Structure / 2NT Rebids After 2 Over 1 :: ( ) 12-14 HCP Non-forcing (disabled)
+One in a Suit / Notrump Structure / 2NT Rebids After 2 Over 1 :: (o) 15-17 HCP Game Forcing (disabled)
+One in a Suit / Notrump Structure / 2NT Rebids After 1 Over 1 :: ( ) 17-18 HCP Non-forcing
+One in a Suit / Notrump Structure / 2NT Rebids After 1 Over 1 :: (o) 18+ HCP Game Forcing
+One in a Suit / Minimum Strength / Unbalanced Hands :: ( ) 9 HCP
+One in a Suit / Minimum Strength / Unbalanced Hands :: (o) 10 HCP
+One in a Suit / Minimum Strength / Unbalanced Hands :: ( ) 11 HCP
+One in a Suit / Minimum Strength / Balanced Hands :: ( ) Good 11 HCP (disabled)
+One in a Suit / Minimum Strength / Balanced Hands :: (o) 12 HCP (disabled)
+One in a Suit / Minimum Strength / Balanced Hands :: ( ) Good 12 HCP (disabled)
+One in a Suit / Minimum Strength / Balanced Hands :: ( ) 13 HCP (disabled)

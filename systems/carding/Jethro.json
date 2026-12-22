@@ -1,0 +1,72 @@
+{
+  "system": "Jethro",
+  "robots": [
+    "Jethro"
+  ],
+  "leads": {
+    "suit": {
+      "fromAK": "ace",
+      "touchingHonours": "top",
+      "length": "fourthBest",
+      "secondFromNothing": false,
+      "fromDoubleton": "low",
+      "fromThreeSmall": "lowest",
+      "fromFourSmall": "asLength",
+      "fromFiveSmall": "asLength",
+      "fromHxx": "lowest"
+    },
+    "notrump": {
+      "fromAK": "ace",
+      "touchingHonours": "top",
+      "length": "fourthBest",
+      "secondFromNothing": false,
+      "fromDoubleton": "low",
+      "fromThreeSmall": "lowest",
+      "fromFourSmall": "asLength",
+      "fromFiveSmall": "asLength",
+      "fromHxx": "lowest",
+      "holdings": {
+        "KQT9": "Q"
+      }
+    }
+  },
+  "signals": {
+    "onPartnersLead": {
+      "suit": "attitude",
+      "notrump": "attitude"
+    },
+    "onDeclarersLead": {
+      "suit": "count",
+      "notrump": "count"
+    },
+    "discards": {
+      "suit": "none",
+      "notrump": "none"
+    },
+    "attitude": "highEncourages",
+    "count": "highLowEven",
+    "residualCount": null,
+    "countInTrumps": null,
+    "trumpSignal": "none",
+    "evenCountCard": null,
+    "signalTricks": 0,
+    "countOnKingQueenLead": null,
+    "suitPreferenceOnAceLead": null,
+    "suitPreferenceWhenGivingRuff": null,
+    "smithEcho": {
+      "suit": false,
+      "notrump": false
+    },
+    "fosterEcho": {
+      "suit": false,
+      "notrump": false
+    },
+    "oddEvenDiscards": {
+      "suit": false,
+      "notrump": false
+    },
+    "trumpSuitPreference": false,
+    "specialCarding": false,
+    "other": "Partner's lead against NT: attitude, high encourages -- Jethro plays the 7 from K72 (dummy's ace winning) and from Q72 behind dummy's K64, and the lowest spot from 752 and 75 (Brill.RobotProbe --carding, 2026-11-20). From Q72 opposite dummy's 64 it plays the queen (third hand high, not a signal). Against a suit BBOGib's attitude is kept (not probed)."
+  }
+}

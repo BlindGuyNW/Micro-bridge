@@ -1,0 +1,23 @@
+# Every push: build the image, start it, and ask it a call and a lead.
+name: Test
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t micro-bridge:test --build-arg VERSION=test .
+      - run: docker run -d --name mb -p 8080:8080 -e MB_PLAY_LEVEL=2 micro-bridge:test && sleep 3
+      - name: GET /
+        run: curl -sf http://localhost:8080/ | tee /dev/stderr | grep -q '"engine": "MicroBridge"'
+      - name: A Jacoby transfer, alerted
+        run: |
+          curl -sf 'http://localhost:8080/bid?hand=AJ432.J9.A83.Q93&seat=S&dealer=W&vul=All&ctx=--1N--' | tee /dev/stderr | grep -q '"bid": "2H", "alert": true'
+      - name: An opening lead against 3NT
+        run: |
+          curl -sf 'http://localhost:8080/lead?hand=KQJT2.A43.765.32&seat=E&dealer=N&vul=None&ctx=1N--3N------' | tee /dev/stderr | grep -q '"card"'
+      - if: failure()
+        run: docker logs mb

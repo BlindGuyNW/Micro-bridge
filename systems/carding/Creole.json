@@ -1,0 +1,55 @@
+{
+  "system": "Creole",
+  "robots": [
+    "Creole"
+  ],
+  "leads": {
+    "suit": {
+      "fromAK": "king",
+      "touchingHonours": null,
+      "length": null,
+      "secondFromNothing": null,
+      "fromDoubleton": "low",
+      "fromThreeSmall": "top",
+      "fromFourSmall": null,
+      "fromFiveSmall": null,
+      "fromHxx": null
+    },
+    "notrump": {
+      "fromAK": "king",
+      "touchingHonours": "rusinow",
+      "length": "fourthBestFromHonours",
+      "secondFromNothing": true,
+      "fromDoubleton": "low",
+      "fromThreeSmall": "top",
+      "fromFourSmall": "second",
+      "fromFiveSmall": "second",
+      "fromHxx": "second"
+    }
+  },
+  "signals": {
+    "onPartnersLead": {
+      "suit": null,
+      "notrump": "none"
+    },
+    "onDeclarersLead": {
+      "suit": null,
+      "notrump": null
+    },
+    "discards": {
+      "suit": null,
+      "notrump": null
+    },
+    "attitude": null,
+    "count": null,
+    "residualCount": null,
+    "countInTrumps": null,
+    "trumpSignal": null,
+    "evenCountCard": null,
+    "signalTricks": 0,
+    "countOnKingQueenLead": null,
+    "suitPreferenceOnAceLead": null,
+    "suitPreferenceWhenGivingRuff": null,
+    "other": "Partner's lead against NT: the LOWEST spot every time -- 752 the 2, 75 the 5, Q72 the 2 (dummy 64 and K64), K72 the 2 (dummy's ace winning) -- whether told STANDARD or UDCA carding. Not probed against a suit or on declarer's lead."
+  }
+}

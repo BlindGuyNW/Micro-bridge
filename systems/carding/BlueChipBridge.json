@@ -1,0 +1,69 @@
+{
+  "system": "BlueChipBridge",
+  "robots": [
+    "BlueChipBridge"
+  ],
+  "leads": {
+    "suit": {
+      "fromAK": "ace",
+      "touchingHonours": "top",
+      "length": "fourthBest",
+      "secondFromNothing": false,
+      "fromDoubleton": null,
+      "fromThreeSmall": "middle",
+      "fromFourSmall": "second",
+      "fromFiveSmall": "second",
+      "fromHxx": "lowest"
+    },
+    "notrump": {
+      "fromAK": "ace",
+      "touchingHonours": "top",
+      "length": "fourthBest",
+      "secondFromNothing": false,
+      "fromDoubleton": null,
+      "fromThreeSmall": "middle",
+      "fromFourSmall": "second",
+      "fromFiveSmall": "second",
+      "fromHxx": "lowest"
+    }
+  },
+  "signals": {
+    "onPartnersLead": {
+      "suit": "attitude",
+      "notrump": "attitude"
+    },
+    "onDeclarersLead": {
+      "suit": "none",
+      "notrump": "none"
+    },
+    "discards": {
+      "suit": "none",
+      "notrump": "none"
+    },
+    "attitude": null,
+    "count": null,
+    "residualCount": null,
+    "countInTrumps": null,
+    "trumpSignal": "none",
+    "evenCountCard": null,
+    "signalTricks": 0,
+    "countOnKingQueenLead": null,
+    "suitPreferenceOnAceLead": null,
+    "suitPreferenceWhenGivingRuff": null,
+    "smithEcho": {
+      "suit": false,
+      "notrump": false
+    },
+    "fosterEcho": {
+      "suit": false,
+      "notrump": false
+    },
+    "oddEvenDiscards": {
+      "suit": false,
+      "notrump": false
+    },
+    "trumpSuitPreference": false,
+    "specialCarding": false,
+    "other": "The form's own words: 'On partner's lead: attitude signals, maybe length. On declarer's lead: maybe length. When discarding: natural, maybe length.' Which card encourages is not stated (attitude null)."
+  }
+}

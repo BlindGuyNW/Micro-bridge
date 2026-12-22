@@ -1,0 +1,7 @@
+# Shell scripts run in Linux containers: keep LF on every checkout.
+*.sh text eol=lf
+# Micro Bridge's own files (Shift-JIS source, binary tables, the maker's INIs) are kept byte for byte.
+vendor/** -text
+systems/bidsys/** -text
+systems/vsWbridge/** -text
+systems/ini/** -text

@@ -1,0 +1,50 @@
+{
+  "comment": [
+    "Which bidding tables Micro Bridge uses, per request. A Micro Bridge system is a PAIR of tables:",
+    "the first for Micro Bridge's side, the second for the opponents' side. The 'M..' kind holds a pair's",
+    "offence plus the opponents' defence, the '..M' kind the opponents' offence plus the pair's defence;",
+    "a complete system (BLL, GBO, SAY) can sit on both sides.",
+    "plays: the systems Micro Bridge can play (ourSystem). 'byOpponent' means its own card, with the",
+    "opponents' half chosen from 'opponents' below.",
+    "opponents: who they are, by the system name they play (theirSystem) or, if the table sends",
+    "player names, by robot name. 'carding' names the file in carding/ for that robot's leads and signals.",
+    "A pair whose tables are not installed falls back to 'unknownOpponent'.",
+    "Names are compared without regard to case."
+  ],
+  "default": "MicroBridge",
+  "plays": {
+    "MicroBridge":      { "tables": "byOpponent", "carding": "MicroBridge",
+                          "about": "Its own card: Micro Bridge's WCBC system, with a pair made for the robot it meets" },
+    "Brill-21GF":       { "tables": ["BLL", "BLL"], "carding": "Brill",
+                          "about": "Brill's 2/1 as Micro Bridge's options can say it, for both sides (made 2026-10-13)" },
+    "GIB-BBO":          { "tables": ["GBO", "GBO"], "carding": "BBOGib",
+                          "about": "GIB's 2/1 as on BBO, for both sides: BLL as it was on 2026-12-01" },
+    "MicroBridge-Sayc": { "tables": ["SAY", "SAY"],
+                          "about": "The SAYC sample system in Micro Bridge's source" }
+  },
+  "opponents": [
+    { "systems": ["WBridge5-Sayc", "SEF"], "robots": ["WBridge5"],                 "tables": ["MWB", "WBM"], "carding": "WBridge5" },
+    { "systems": ["QPlus-21GF"],           "robots": ["QPlus", "Q-Plus"],          "tables": ["MWB", "WBM"], "carding": "QPlus" },
+    { "systems": ["BRL-Sayc"],             "robots": ["BRL", "BRL-WBridge"],       "tables": ["MBR", "BRM"], "carding": "BRL" },
+    { "systems": ["Brill-21GF"],           "robots": ["Brill", "BrilliaNN"],       "tables": ["MBL", "BLM"], "carding": "Brill" },
+    { "systems": ["GIB-BBO"],              "robots": ["BBOBen", "BridgeBaron", "DownTwo"], "tables": ["MGB", "GBM"], "carding": "BBOGib" },
+    { "systems": ["GIB-21GF"],             "robots": ["GIB", "GIB620"],            "tables": ["MGB", "GBM"], "carding": "GIB620" },
+    { "systems": ["Creole"],               "robots": ["Creole"],                   "tables": ["MGB", "GBM"], "carding": "Creole" },
+    { "systems": ["Rusty"],                "robots": ["Rusty"],                    "tables": ["MGB", "GBM"], "carding": "BEN-21GF" },
+    { "systems": ["BBA-21GF"],             "robots": ["BBA"],                      "tables": ["MBA", "BAM"], "carding": "BBA" },
+    { "systems": ["BEN-21GF"],             "robots": ["BEN", "BENCB"],             "tables": ["MBE", "BEM"], "carding": "BEN-21GF" },
+    { "systems": ["LIA-21GF"],             "robots": ["Lia"],                      "tables": ["MLI", "LIM"], "carding": "Lia" },
+    { "systems": ["Shark-Sayc"],           "robots": ["PowerShark", "Shark"],      "tables": ["MSH", "SHM"], "carding": "Shark" },
+    { "systems": ["Pidgin"],               "robots": ["Pidgin"],                   "tables": ["MPI", "PIM"], "carding": "Pidgin" },
+    { "systems": ["Rays-Sayc"],            "robots": ["RaysBridgeGame"],           "tables": ["MRA", "RAM"], "carding": "RaysBridgeGame" },
+    { "systems": ["Robo-Sayc"],            "robots": ["RoboBridge"],               "tables": ["MRO", "ROM"], "carding": "RoboBridge" },
+    { "systems": ["Meadowlark"],           "robots": ["Meadowlark"],               "tables": ["MML", "MLM"] },
+    { "systems": ["MicroBridge"],          "robots": ["MicroBridge"],              "tables": ["MXX", "XXM"], "carding": "MicroBridge" }
+  ],
+  "unknownOpponent": { "tables": ["MXX", "XXM"],
+                       "about": "The maker's tables for an unknown robot" },
+  "tournamentSets": {
+    "comment": "Each side starts from the maker's tournament MB.INI (Micro_N for North-South, Micro_E for East-West): vsWbridge when Micro Bridge's table is MWB, else vsOtherRobot. A set's own bidsys/ is used before the common one.",
+    "vsWbridge": ["MWB"]
+  }
+}

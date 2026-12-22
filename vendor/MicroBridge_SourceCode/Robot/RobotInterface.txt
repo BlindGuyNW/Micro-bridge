@@ -1,0 +1,675 @@
+------------------------------------------------------------------------------
+  Robot interface of Micro Bridge
+------------------------------------------------------------------------------
+
+1. MB.INI file settings
+
+   You will find the MB.INI file in the BIN sub-folder.
+   Robot mode related parameters are as follows.
+
+   [OneHand/Table Manager] section
+
+   RobotMode   0=Standard mode
+               1=Robot mode (start from command line)
+               2=Robot mode (start with double-click)
+               Default=0
+   PipeName    Pipe name is required when RobotMode=2
+               Default=\\.\pipe\TestServer
+   PipeLog     0=Logging is off
+               1=Logging is on
+               Default=0
+   PipeTiming  Interval time (msec) to access to the named Pipe.
+               Default=250, minimum=10
+
+2. EXECUTION
+
+  0) Standard  mode:
+     Double-click MBridge.exe. (xx is a version number)
+     You can change several settings.
+
+  1) Robot mode (start from command line):
+     Server creates a Pipe and executes MBridge with a <PipeName> parameter.
+     Calling command is:  MBridge.exe  <PipeName>
+     Server wait for MBridge to connect to the Named Pipe.
+     After MBridge has connected, server sends the first command to MBridge.
+
+  2) Robot mode (start with double-click):
+     Server creates a Pipe and wait for MBridge to connect to the Named Pipe.
+     Double-click MBridge.exe.
+     After MBridge has connected, server sends the first command to MBridge.
+
+  Note: You can execute any number of instances with different Named Pipe from
+        the same BIN folder.
+
+
+3. BIDDING SYSTEM AND PLAY LEVEL
+
+   Bidding system should be created using Bidding System Manager in advance.
+   Once the system is created, you can specify the bidding system by its name
+   (3-character).
+   Recommended standard play level is 5 (higer is better), and minimum play
+   level is 1.
+
+  Note: To change play level, run MBridge.exe as standard mode and choose
+        Options->Level. After changing play level, please click Options->
+        Save Option Settings. You can change other options in the same way.
+
+4. INTERFACE
+
+   Robot mode supports the following commands.
+
+   <Commands list>
+
+   SETROBOT NORTH/SOUTH/EAST/WEST
+   SETSCORING IMP/MP
+   SETEWSYSTEM name
+   SETNSSYSTEM name
+   SETVULN NS/EW/NONE/ALL
+   SETDEALER NORTH/SOUTH/EAST/WEST
+   SETHAND N/S/E/W: S:AKQ H:AKQT9876 D: C:32
+   BIDMADE legal_bid
+   BID (Asks the robot to bid, when it is its turn)
+   PLAYMADE legal_card
+   PLAY (Asks the robot to play, when it is its turn)
+   NEW
+   QUIT
+
+   Note: Dummy's hand have to be sent just after the PLAY or PLAYMADE command
+         for opening lead.
+         If a robot is dummy, Dummy's hand must not be sent to the robot.
+
+   <Bid>
+
+   P, X, XX, 1C, 1D, 1H, 1S, 1N, 2C, ..., 7N
+
+   <Alert>
+
+   Robot may return alert message. The alert message is located after the
+   robot's bid, at column 5 and later. The format is as follows:
+
+   2N  ALERT:<alert message, max 104 characters>
+
+   <Play>
+
+   2C, 2D, 2H, 2S, 3C, ..., TC, ..., JC, ..., QC, ..., KC, ..., AC
+
+5. TERMINATION
+
+   QUIT command or closing named pipe terminats robot.
+
+6. LOGGING
+
+   To get a communication log of robot player, add the following line to the
+   [OneHand/Table Manager] section located in the MB.INI file.
+
+   PipeLog=1
+
+   The communication log will be stored in the MBPipe.log file. In this case,
+   you can run only one instance from the same BIN folder.
+
+7. Sample server program for test.
+
+   Sample server program 'RobotSrv.exe' is in the 'Robot' sub-folder under
+   the Micro Bridge source code folder. 
+
+8. SAMPLE OF COMMUNICATION LOG
+
+<S>=Send to Server
+<R>=Receive from Server
+
+<R>SETROBOT NORTH
+<S>OK
+<R>SETSCORING IMP
+<S>OK
+<R>SETNSSYSTEM AYC
+<S>OK
+<R>SETEWSYSTEM AYC
+<S>OK
+<R>SETVULN NONE
+<S>OK
+<R>SETDEALER NORTH
+<S>OK
+<R>SETHAND N: S: AT76 H: T87653 D: 7 C: A5
+<S>OK
+<R>BID
+<S>P  
+<R>BIDMADE P
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>BIDMADE 1N
+<S>OK
+<R>BID
+<S>P  
+<R>BIDMADE 2N
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>BIDMADE 3N
+<S>OK
+<R>BID
+<S>P  
+<R>BIDMADE P
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>PLAY
+<S>6H
+<R>SETHAND E: S: Q98 H: 9 D: AQ98 C:J9643
+<S>OK
+<R>PLAYMADE 9H
+<S>OK
+<R>PLAYMADE KH
+<S>OK
+<R>PLAYMADE AH
+<S>OK
+<R>PLAYMADE KC
+<S>OK
+<R>PLAY
+<S>AC
+<R>PLAYMADE 3C
+<S>OK
+<R>PLAYMADE 2C
+<S>OK
+<R>PLAY
+<S>TH
+<R>PLAYMADE 9S
+<S>OK
+<R>PLAYMADE 2H
+<S>OK
+<R>PLAYMADE QH
+<S>OK
+<R>PLAYMADE QC
+<S>OK
+<R>PLAY
+<S>5C
+<R>PLAYMADE 4C
+<S>OK
+<R>PLAYMADE 7C
+<S>OK
+<R>PLAYMADE TC
+<S>OK
+<R>PLAY
+<S>7S
+<R>PLAYMADE JC
+<S>OK
+<R>PLAYMADE 8C
+<S>OK
+<R>PLAYMADE 9C
+<S>OK
+<R>PLAYMADE 2S
+<S>OK
+<R>PLAYMADE 3S
+<S>OK
+<R>PLAY
+<S>6S
+<R>PLAYMADE 6C
+<S>OK
+<R>PLAYMADE 4S
+<S>OK
+<R>PLAYMADE 2D
+<S>OK
+<R>PLAY
+<S>3H
+<R>PLAYMADE 9D
+<S>OK
+<R>PLAYMADE TD
+<S>OK
+<R>PLAYMADE KD
+<S>OK
+<R>PLAY
+<S>7D
+<R>PLAYMADE JH
+<S>OK
+<R>PLAY
+<S>5H
+<R>PLAYMADE 8S
+<S>OK
+<R>PLAYMADE 5S
+<S>OK
+<R>PLAYMADE 6D
+<S>OK
+<R>PLAY
+<S>TS
+<R>PLAYMADE AD
+<S>OK
+<R>PLAYMADE 4D
+<S>OK
+<R>PLAYMADE QS
+<S>OK
+<R>PLAYMADE KS
+<S>OK
+<R>PLAYMADE JS
+<S>OK
+<R>PLAY
+<S>AS
+<R>PLAY
+<S>8H
+<R>PLAYMADE 8D
+<S>OK
+<R>PLAYMADE 5D
+<S>OK
+<R>PLAYMADE 4H
+<S>OK
+<R>PLAY
+<S>7H
+<R>PLAYMADE QD
+<S>OK
+<R>PLAYMADE JD
+<S>OK
+<R>PLAYMADE 3D
+<S>OK
+<R>NEW
+<S>OK
+<R>SETROBOT SOUTH
+<S>OK
+<R>SETVULN NS
+<S>OK
+<R>SETDEALER EAST
+<S>OK
+<R>SETHAND S: S:JT97  H:QJ42  D:Q9  C:T54
+<S>OK
+<R>BIDMADE 1D
+<S>OK
+<R>BID
+<S>P  
+<R>BIDMADE 1H
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>BIDMADE 2H
+<S>OK
+<R>BID
+<S>P  
+<R>BIDMADE 4H
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>BID
+<S>P  
+<R>PLAYMADE KS
+<S>OK
+<R>SETHAND E: S:632 H:AK97 D:J876 C:AQ
+<S>OK
+<R>PLAYMADE 2S
+<S>OK
+<R>PLAY
+<S>7S
+<R>PLAYMADE 5S
+<S>OK
+<R>PLAYMADE 4D
+<S>OK
+<R>PLAYMADE JD
+<S>OK
+<R>PLAY
+<S>QD
+<R>PLAYMADE KD
+<S>OK
+<R>PLAYMADE 3H
+<S>OK
+<R>PLAYMADE 5H
+<S>OK
+<R>PLAYMADE AH
+<S>OK
+<R>PLAY
+<S>2H
+<R>PLAYMADE KH
+<S>OK
+<R>PLAY
+<S>4H
+<R>PLAYMADE 6H
+<S>OK
+<R>PLAYMADE 3C
+<S>OK
+<R>PLAYMADE 3S
+<S>OK
+<R>PLAY
+<S>9S
+<R>PLAYMADE QS
+<S>OK
+<R>PLAYMADE AS
+<S>OK
+<R>PLAYMADE 4S
+<S>OK
+<R>PLAYMADE 6S
+<S>OK
+<R>PLAY
+<S>TS
+<R>PLAYMADE 8H
+<S>OK
+<R>PLAYMADE 2C
+<S>OK
+<R>PLAYMADE 6C
+<S>OK
+<R>PLAYMADE QC
+<S>OK
+<R>PLAY
+<S>4C
+<R>PLAYMADE AC
+<S>OK
+<R>PLAY
+<S>5C
+<R>PLAYMADE 8C
+<S>OK
+<R>PLAYMADE 7C
+<S>OK
+<R>PLAYMADE 8D
+<S>OK
+<R>PLAY
+<S>9D
+<R>PLAYMADE AD
+<S>OK
+<R>PLAYMADE 5D
+<S>OK
+<R>PLAYMADE KC
+<S>OK
+<R>PLAYMADE 9C
+<S>OK
+<R>PLAYMADE 7D
+<S>OK
+<R>PLAY
+<S>TC
+<R>PLAYMADE TH
+<S>OK
+<R>PLAYMADE JC
+<S>OK
+<R>PLAYMADE 9H
+<S>OK
+<R>PLAY
+<S>JH
+<R>PLAY
+<S>QH
+<R>PLAYMADE 3D
+<S>OK
+<R>PLAYMADE 8S
+<S>OK
+<R>PLAYMADE 7H
+<S>OK
+<R>PLAY
+<S>JS
+<R>PLAYMADE 2D
+<S>OK
+<R>PLAYMADE TD
+<S>OK
+<R>PLAYMADE 6D
+<S>OK
+<R>NEW
+<S>OK
+<R>SETVULN EW
+<S>OK
+<R>SETDEALER SOUTH
+<S>OK
+<R>SETHAND S: S: Q864 H:A D:J53 C:QJ632
+<S>OK
+<R>BID
+<S>P  
+<R>BIDMADE P
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>NEW
+<S>OK
+<R>SETVULN ALL
+<S>OK
+<R>SETDEALER WEST
+<S>OK
+<R>SETHAND S: S:AJ432 H:J9 D:A83 C:Q93
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>BIDMADE 1N
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>BID
+<S>2H  ALERT:Jacoby transfer.    
+<R>BIDMADE P
+<S>OK
+<R>BIDMADE 2S
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>BID
+<S>3N 
+<R>BIDMADE P
+<S>OK
+<R>BIDMADE 4S
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>BID
+<S>P  
+<R>BIDMADE P
+<S>OK
+<R>PLAYMADE 7D
+<S>OK
+<R>PLAYMADE AD
+<S>OK
+<R>PLAYMADE 5D
+<S>OK
+<R>PLAYMADE 9D
+<S>OK
+<R>PLAYMADE 2S
+<S>OK
+<R>PLAYMADE 6S
+<S>OK
+<R>PLAYMADE TS
+<S>OK
+<R>PLAYMADE 8S
+<S>OK
+<R>PLAYMADE 5S
+<S>OK
+<R>PLAYMADE 9S
+<S>OK
+<R>PLAYMADE JS
+<S>OK
+<R>PLAYMADE 7S
+<S>OK
+<R>PLAYMADE 3D
+<S>OK
+<R>PLAYMADE 6D
+<S>OK
+<R>PLAYMADE KD
+<S>OK
+<R>PLAYMADE 2D
+<S>OK
+<R>PLAYMADE 7C
+<S>OK
+<R>PLAYMADE KC
+<S>OK
+<R>PLAYMADE 3C
+<S>OK
+<R>PLAYMADE 6C
+<S>OK
+<R>PLAYMADE 2C
+<S>OK
+<R>PLAYMADE 9C
+<S>OK
+<R>PLAYMADE 5C
+<S>OK
+<R>PLAYMADE JC
+<S>OK
+<R>PLAYMADE AC
+<S>OK
+<R>PLAYMADE 4C
+<S>OK
+<R>PLAYMADE QC
+<S>OK
+<R>PLAYMADE TD
+<S>OK
+<R>PLAYMADE KS
+<S>OK
+<R>PLAYMADE 8C
+<S>OK
+<R>PLAYMADE AS
+<S>OK
+<R>PLAYMADE 6H
+<S>OK
+<R>PLAYMADE JH
+<S>OK
+<R>PLAYMADE AH
+<S>OK
+<R>PLAYMADE 4H
+<S>OK
+<R>PLAYMADE 8H
+<S>OK
+<R>PLAYMADE QD
+<S>OK
+<R>PLAYMADE QS
+<S>OK
+<R>PLAYMADE 4D
+<S>OK
+<R>PLAYMADE 8D
+<S>OK
+<R>PLAYMADE KH
+<S>OK
+<R>PLAYMADE TH
+<S>OK
+<R>PLAYMADE 9H
+<S>OK
+<R>PLAYMADE 2H
+<S>OK
+<R>PLAYMADE 7H
+<S>OK
+<R>PLAYMADE QH
+<S>OK
+<R>PLAYMADE 4S
+<S>OK
+<R>PLAYMADE 3H
+<S>OK
+<R>PLAYMADE 3S
+<S>OK
+<R>PLAYMADE JD
+<S>OK
+<R>PLAYMADE 5H
+<S>OK
+<R>PLAYMADE TC
+<S>OK
+<R>NEW
+<S>OK
+<R>SETVULN NS
+<S>OK
+<R>SETDEALER SOUTH
+<S>OK
+<R>SETHAND S: S: A6  H: AK85  D: KJ4  C: AJ75
+<S>OK
+<R>BID
+<S>2N 
+<R>BIDMADE P
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>BIDMADE P
+<S>OK
+<R>PLAYMADE 3H
+<S>OK
+<R>SETHAND N: S:   H: 974  D: Q98763  C: Q982
+<S>OK
+<R>PLAY
+<S>9H
+<R>PLAYMADE JH
+<S>OK
+<R>PLAY
+<S>KH
+<R>PLAY
+<S>JD
+<R>PLAYMADE 5D
+<S>OK
+<R>PLAY
+<S>3D
+<R>PLAYMADE AD
+<S>OK
+<R>PLAYMADE KS
+<S>OK
+<R>PLAY
+<S>AS
+<R>PLAYMADE 5S
+<S>OK
+<R>PLAY
+<S>2C
+<R>PLAY
+<S>KD
+<R>PLAYMADE 2D
+<S>OK
+<R>PLAY
+<S>9D
+<R>PLAYMADE TD
+<S>OK
+<R>PLAY
+<S>4D
+<R>PLAYMADE 2H
+<S>OK
+<R>PLAY
+<S>QD
+<R>PLAYMADE 2S
+<S>OK
+<R>PLAY
+<S>8D
+<R>PLAYMADE 3S
+<S>OK
+<R>PLAY
+<S>5H
+<R>PLAYMADE 6H
+<S>OK
+<R>PLAY
+<S>7D
+<R>PLAYMADE 4S
+<S>OK
+<R>PLAY
+<S>6S
+<R>PLAYMADE TS
+<S>OK
+<R>PLAY
+<S>6D
+<R>PLAYMADE 7S
+<S>OK
+<R>PLAY
+<S>8H
+<R>PLAYMADE 3C
+<S>OK
+<R>PLAY
+<S>QC
+<R>PLAYMADE KC
+<S>OK
+<R>PLAY
+<S>AC
+<R>PLAYMADE 4C
+<S>OK
+<R>PLAY
+<S>JC
+<R>PLAYMADE TC
+<S>OK
+<R>PLAY
+<S>9C
+<R>PLAYMADE 6C
+<S>OK
+<R>PLAY
+<S>5C
+<R>PLAYMADE JS
+<S>OK
+<R>PLAY
+<S>8C
+<R>PLAYMADE 8S
+<S>OK
+<R>PLAY
+<S>7H
+<R>PLAYMADE 9S
+<S>OK
+<R>PLAY
+<S>AH
+<R>PLAYMADE TH
+<S>OK
+<R>PLAY
+<S>7C
+<R>PLAYMADE QH
+<S>OK
+<R>PLAYMADE 4H
+<S>OK
+<R>PLAYMADE QS
+<S>OK
+<R>QUIT
+<S>OK

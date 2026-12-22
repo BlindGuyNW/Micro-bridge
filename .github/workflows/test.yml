@@ -12,7 +12,8 @@ jobs:
       - run: docker build -t micro-bridge:test --build-arg VERSION=test .
       - run: docker run -d --name mb -p 8080:8080 -e MB_PLAY_LEVEL=2 micro-bridge:test && sleep 3
       - name: GET /
-        run: curl -sf http://localhost:8080/ | tee /dev/stderr | grep -q '"engine": "MicroBridge"'
+        run: |
+          curl -sf http://localhost:8080/ | tee /dev/stderr | grep -q '"engine": "MicroBridge"'
       - name: A Jacoby transfer, alerted
         run: |
           curl -sf 'http://localhost:8080/bid?hand=AJ432.J9.A83.Q93&seat=S&dealer=W&vul=All&ctx=--1N--' | tee /dev/stderr | grep -q '"bid": "2H", "alert": true'

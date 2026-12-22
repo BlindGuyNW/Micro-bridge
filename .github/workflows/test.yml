@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build -t micro-bridge:test --build-arg VERSION=test .
+      - run: docker build --network=host -t micro-bridge:test --build-arg VERSION=test .
       - run: docker run -d --name mb -p 8080:8080 -e MB_PLAY_LEVEL=2 micro-bridge:test && sleep 3
       - name: GET /
         run: |

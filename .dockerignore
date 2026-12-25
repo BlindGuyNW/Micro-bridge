@@ -1,3 +1,6 @@
 .git
 *.jsonl
 **/__pycache__
+app/
+build/.tools/
+build/.work/

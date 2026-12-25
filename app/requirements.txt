@@ -1,0 +1,2 @@
+wxPython==4.4.0
+accessible-output2==0.17

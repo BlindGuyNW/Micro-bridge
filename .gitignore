@@ -1,3 +1,8 @@
 __pycache__/
 *.jsonl
 CLAUDE.md
+# The accessible game (app/): its Python environment, the engine it builds, and the build tools
+app/.venv/
+app/bin/
+build/.tools/
+build/.work/

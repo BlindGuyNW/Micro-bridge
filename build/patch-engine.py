@@ -1,6 +1,6 @@
 """Patch the prepared Micro Bridge tree (flat, lowercase, UTF-8; prep.sh) for a headless FPC build.
 
-    python3 -I patch-engine.py <build dir> <stubs dir>
+    python3 -I patch-engine.py <build dir> <stubs dir> [--windows]
 
 Every change is listed here, and each fails loudly if it no longer applies to the source, so
 a new Micro Bridge release cannot be built with a patch silently skipped.
@@ -9,7 +9,7 @@ a new Micro Bridge release cannot be built with a patch silently skipped.
 2. asmModul, the engine: its two GUI calls (message loop, deal dialog label) do nothing.
 3. The robot-mode units: Windows/VCL units dropped from `uses`, mbvclstub added.
 4. MBoneHnd: PipeSend writes the answer to stdout; SocketSend does nothing.
-5. MBinit, MButil: path separators '\\' become '/'.
+5. MBinit, MButil: path separators '\\' become '/' (not with --windows).
 6. The assembler routines that end with their own RET become `assembler; nostackframe`.
 """
 import glob
@@ -19,6 +19,7 @@ import shutil
 import sys
 
 out, stubs = sys.argv[1], sys.argv[2]
+windows = '--windows' in sys.argv[3:]
 
 
 def edit(name, fn):
@@ -96,8 +97,9 @@ def paths(s):
     return re.sub(r"'([A-Za-z0-9_]*)\\'", r"'\1/'", s)
 
 
-edit('mbinit.pas', paths)
-edit('mbutil.pas', paths)
+if not windows:
+    edit('mbinit.pas', paths)
+    edit('mbutil.pas', paths)
 
 # 6. Assembler routines that return with their own RET. Delphi builds
 #        procedure asm_X; begin asm ... RET end; end;

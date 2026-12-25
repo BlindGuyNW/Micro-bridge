@@ -16,6 +16,8 @@ settings Micro Bridge plays in the robot matches on
 The Linux build makes the same calls and plays the same cards as the Windows `MBridge.exe` from JCBL's
 zip, on every board compared (see [Verification](#verification)).
 
+**To play bridge yourself**, on Windows and with a screen reader if you use one, see [app/](app/README.md).
+
 ## Contents
 
 - [Quick start](#quick-start)
